@@ -199,6 +199,16 @@ int main()
             }
             break;
         }
+    case 6:
+        {
+            char id_venta[10];
+            int id_centro;
+            cout<< "Introduce el id_venta: ";
+            cin>>id_venta;
+            cout<< "Introduce el id del centro destino: ";
+            cin>>id_centro;
+            arbol.trasladarVentaCentro(id_venta, id_centro);
+        }
 
     case 0:
         {

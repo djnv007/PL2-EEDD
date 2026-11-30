@@ -1,15 +1,15 @@
 # depslib dependency file v1.0
-1796056012 source:d:\estructuras-de-datos\pl2-eedd\pl2-eedd\main.cpp
+1796059550 source:d:\estructuras-de-datos\pl2-eedd\pl2-eedd\main.cpp
 	"napoli.h"
 	<iostream>
 	<iomanip>
 
-1796056018 d:\estructuras-de-datos\pl2-eedd\pl2-eedd\include\napoli.h
+1796057118 d:\estructuras-de-datos\pl2-eedd\pl2-eedd\include\napoli.h
 	<cstring>
 	<ctime>
 	<cstdlib>
 
-1796056028 source:d:\estructuras-de-datos\pl2-eedd\pl2-eedd\src\napoli.cpp
+1796059550 source:d:\estructuras-de-datos\pl2-eedd\pl2-eedd\src\napoli.cpp
 	"napoli.h"
 	<cstdio>
 	<iostream>

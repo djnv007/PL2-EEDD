@@ -272,6 +272,40 @@ bool ABB::eliminarVentaEnCentro(int id_centro, char id_venta[]){
     return aux->datos.ventas.eliminarVenta(id_venta);
 
 }
+
+bool ABB::trasladarVentaCentro(char id_venta[], int id_centro){
+    venta encontrada;
+    Localidad locCentro;
+    NodoABB* aux;
+    int id_centroOrigen;
+
+    if(!buscarVentaGlobal(id_venta, encontrada,locCentro)){
+        cout<< "No existe ese id_venta"<< endl;
+        return false;
+    }
+
+    aux=buscarCentro(id_centro);
+
+    if(aux == NULL){
+        cout << "El centro destino no existe" << endl;
+        return false;
+    }
+
+    if(encontrada.id_centro==id_centro){
+        cout << "Error: El centro origen y destino son el mismo"<<endl;
+        return false;
+    }
+
+    id_centroOrigen = encontrada.id_centro;
+    encontrada.id_centro= id_centro;
+    aux->datos.ventas.insertarNodo(encontrada);
+    eliminarVentaEnCentro(id_centroOrigen, id_venta);
+    cout << "Venta " << id_venta <<" Trasladada del centro "<< id_centroOrigen;
+    cout << " al centro " << id_centro;
+
+    return true;
+}
+
 /*-------------------Listas----------------------------------*/
 lista::~lista() {
     vaciar();
