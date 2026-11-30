@@ -1,17 +1,19 @@
 # depslib dependency file v1.0
-1794928522 source:d:\estructuras-de-datos\pl2-eedd\pl2-eedd\main.cpp
-	<napoli.h>
+1796056012 source:d:\estructuras-de-datos\pl2-eedd\pl2-eedd\main.cpp
+	"napoli.h"
 	<iostream>
+	<iomanip>
 
-1794930338 d:\estructuras-de-datos\pl2-eedd\pl2-eedd\include\napoli.h
+1796056018 d:\estructuras-de-datos\pl2-eedd\pl2-eedd\include\napoli.h
 	<cstring>
 	<ctime>
 	<cstdlib>
+
+1796056028 source:d:\estructuras-de-datos\pl2-eedd\pl2-eedd\src\napoli.cpp
+	"napoli.h"
 	<cstdio>
 	<iostream>
-
-1794930696 source:d:\estructuras-de-datos\pl2-eedd\pl2-eedd\src\napoli.cpp
-	"napoli.h"
+	<iomanip>
 
 1795509700 source:c:\users\noahf\desktop\uni\segundo_curso\primer_cuatri\estructuras_de_datos\lab\pl2-eedd\pl2-eedd\src\napoli.cpp
 	"napoli.h"
@@ -24,17 +26,17 @@
 	<ctime>
 	<cstdlib>
 
-<<<<<<< Updated upstream
+1795504404 ated upstream
+
 1795509713 source:c:\users\noahf\desktop\uni\segundo_curso\primer_cuatri\estructuras_de_datos\lab\pl2-eedd\pl2-eedd\main.cpp
-=======
+
 1795504404 source:c:\users\alumno\documents\djnv\pl2-eedd\pl2-eedd\main.cpp
->>>>>>> Stashed changes
+
+1795504404 shed changes
 	"napoli.h"
 	<iostream>
 	<iomanip>
 
-<<<<<<< Updated upstream
-=======
 1795504404 c:\users\alumno\documents\djnv\pl2-eedd\pl2-eedd\include\napoli.h
 	<cstring>
 	<ctime>
@@ -46,4 +48,3 @@
 	<iostream>
 	<iomanip>
 
->>>>>>> Stashed changes

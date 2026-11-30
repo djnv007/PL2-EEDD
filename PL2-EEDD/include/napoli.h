@@ -124,6 +124,7 @@ public:
     bool mostrarVentasCentro(int id);
     bool buscarVentaGlobal(const char id_venta[], venta& encontrada, Localidad& locCentro);
     bool borrarCentro(int id);
+    bool eliminarVentaEnCentro(int id_centro,char id_venta[]);
 
 
 };

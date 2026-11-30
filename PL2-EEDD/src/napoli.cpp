@@ -265,6 +265,13 @@ bool ABB::buscarVentaRec(NodoABB* nodo, const char id_venta[], venta& encontrada
 
     return buscarVentaRec(nodo->derecha, id_venta, encontrada, locCentro);
 }
+
+bool ABB::eliminarVentaEnCentro(int id_centro, char id_venta[]){
+    NodoABB* aux = buscarCentro(id_centro);
+    if(aux == NULL){return false;}
+    return aux->datos.ventas.eliminarVenta(id_venta);
+
+}
 /*-------------------Listas----------------------------------*/
 lista::~lista() {
     vaciar();
@@ -368,20 +375,35 @@ bool lista::buscarVenta(const char id_venta[], venta& encontrada)
 }
 bool lista::eliminarVenta(char id_venta[]){
     if(!listaVacia()){
-        if(cabeza==final){
-            cabeza = NULL;
-            final = NULL;
-        }
-        else{
-            NodoLista* anterior;
-            bool encontrada;
+            actual = cabeza;
+            NodoLista* anterior = NULL;
+            bool encontrada = false;
             while(actual!= NULL && !encontrada){
-                if(strcmp(id_venta[],actual->valor.id_venta)==0){
-                    actual= actual->siguiente;
+                if(strcmp(id_venta,actual->valor.id_venta)==0){
+                    encontrada = true;
+                    }
+                else{
+                    anterior = actual;
+                    actual = actual->siguiente;
                 }
             }
-        }
+            if(encontrada){
+                if(cabeza==final){
+                    cabeza = NULL;
+                    final = NULL;
+                }
+                else if(actual==cabeza){
+                        cabeza= cabeza->siguiente;
+                    }
+                else {
+                    anterior->siguiente = actual->siguiente;
+                }
+                if(actual==final){final=anterior;}
+                delete actual;
+                }
+            return encontrada;
     }
+
     return false;
 }
 
