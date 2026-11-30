@@ -69,4 +69,12 @@ EXPLICACIÓN FUNCIONES:
   como argumento el codigo de pizza que se ha generado, se establece su categoria.
   Las unidades de esa venta son un número aleatorio entre el 1 y el 20.
   La fecha de venta se valida y se establece una aleatoria llamando a generarFechaAleatoria().
-  
+
+---------------------------------------------------------------------------------------------------------------------------------
+Explicación Opciones:
+5-Extraer una venta:
+  Se escribe por pantalla un id de venta, llamamos a la función de ABB buscarVentaGlobal() para comprobar si la venta se encuentra en algun nodo, si se encuentra, llamamos a eliminarVentaEnCentro(),
+  que se encarga de localizar el centro al que pertenece y borrar de su lista de ventas dicha venta. Si se introduce un id inexistente no hace nada.
+6-Trasladar una venta a otro centro:
+  Le pasamos el id_venta y el id_centro a la función trasladarVentaCentro, que se encarga de comprobar si la venta existe, si el centro existe y que los centros no sean los mismos.
+  una vez localizados y verificados los datos, borra el nodo del primer centro y lo pasa al final del segundo, actualizando id_centro de esa venta.
