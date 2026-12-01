@@ -76,8 +76,16 @@ Explicación Opciones:
   Se introduce un id de centro válido, si este es válido, llamando a buscarCentro(id) en arbol, observamos si ya existe o no. Si todo va bien, se selecciona una localidad y pasamos a insertar el nuevo centro en el árbol.
 
 2-Borrar un centro:
-  
+  Se introduce un id de centro, llamamos a borrarCentro(id) que se encarga de localizar el centro a borrar, si este existe, elimina además su lista de ventas asociada llamando a vaciar(), que es un método de lista,
+  por lo tanto, libera la memoria ocupada por el centro y su lista de ventas. Si no existe no se hace nada.
 
+3-Mostrar ventas de un centro:
+  Se introduce un id de centro, llamando a mostrarVentasCentro(id) se comprueba primero si existe, en caso de existir se muestra el idCentro, su localidad, y se llama a mostrarVentas() de lista, que se encarga de mostrar
+  nodo a nodo todos los datos por venta. Finalmente se muestra todos los datos de esa venta localizada. Si no se encuentra la venta no hacemos nada.
+
+4-Buscar una venta:
+  Se introduce un id de venta, y se llama a buscarVentaGlobal() de arbol, que recorre todos los nodos, en cada iteración se llama a buscarVenta() dentro de la lista de cada nodo, si en esa lista se encuentra la venta con
+  ese id único, devuelve la venta. 
 5-Extraer una venta:
   Se escribe por pantalla un id de venta, llamamos a la función de ABB buscarVentaGlobal() para comprobar si la venta se encuentra en algun nodo, si se encuentra, llamamos a eliminarVentaEnCentro(),
   que se encarga de localizar el centro al que pertenece y borrar de su lista de ventas dicha venta. Si se introduce un id inexistente no hace nada.
