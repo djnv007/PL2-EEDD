@@ -72,9 +72,21 @@ EXPLICACIÓN FUNCIONES:
 
 ---------------------------------------------------------------------------------------------------------------------------------
 Explicación Opciones:
+1-Insertar un centro:
+  Se introduce un id de centro válido, si este es válido, llamando a buscarCentro(id) en arbol, observamos si ya existe o no. Si todo va bien, se selecciona una localidad y pasamos a insertar el nuevo centro en el árbol.
+
+2-Borrar un centro:
+  
+
 5-Extraer una venta:
   Se escribe por pantalla un id de venta, llamamos a la función de ABB buscarVentaGlobal() para comprobar si la venta se encuentra en algun nodo, si se encuentra, llamamos a eliminarVentaEnCentro(),
   que se encarga de localizar el centro al que pertenece y borrar de su lista de ventas dicha venta. Si se introduce un id inexistente no hace nada.
+
 6-Trasladar una venta a otro centro:
   Le pasamos el id_venta y el id_centro a la función trasladarVentaCentro, que se encarga de comprobar si la venta existe, si el centro existe y que los centros no sean los mismos.
   una vez localizados y verificados los datos, borra el nodo del primer centro y lo pasa al final del segundo, actualizando id_centro de esa venta.
+
+8-Generar y distribuir nuevas ventas:
+  Del arbol de centros usando obtenerIds(), obtenemos los ids de todos los centro existentes, para cada venta se elige un id aleatorio de los ids obtenidos, todas las ventas se almacenan en un array de ventas
+  y posteriormente son mostradas por pantalla, al pulsar enter se distribuyen en sus centros correspondientes llamando a insertarVentaEnCentro().
+  
