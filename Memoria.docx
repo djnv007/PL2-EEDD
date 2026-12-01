@@ -5,10 +5,8 @@ PL2-EEDD
 Tareas hechas por Dylam:
   -creación del struct centro, venta ...
   -implementacion de lista simplemente enlazada con memoria dinámica
-  -
-
-Problemas encontrados y solución:
-  - 
+  -añadidos algunos metodos de arbol.
+  -opcion 5,6,8
 
 --------------------------------------------------------------------------------------------------------------------------------
 
@@ -16,8 +14,16 @@ Tareas hechas por Noah:
   -
   -
 
-Problemas encontrados y solución:
+--------------------------------------------------------------------------------------------------------------------------------
 
+Problemas encontrados y solución:
+  -Para generar las primeras ventas y centros. Hemos hecho un array de booleanos que nos ayuda a ver que localidades han sido usadas ya, como inicialmente todo el false,
+   a medida que aleatoriamente se escoge una, la vamos marcando para que no se repita, posteriormente creamos el centro y se comprueba que no existe llamando a crearCentro() y lo insertamos en el arbol.
+   Una vez creados los centros, se generan 30 ventas aleatoriamente, teniendo en cuenta las mismas resticciones explicadas en la opción 8.
+  -Para metodos de árbol. Generalmente requieren recorrerlo, pero el método que llamamos desde el main no puede usar punteros, únicamente nodos. Para ello, en la parte privada, hemos implementado método
+   recursivos que se encargan de recorrer los nodos y utilizar/modificar los punteros. Cada método tiene su versión recursiva que se encarga de ello.
+  -Relación lista/arbol. Cada nodoArbol tiene su lista de ventas asociada, pero en algunas opciones se pide obtener algún dato de lista, buscando desde el arbol. Para ello hemos creado, un metodo para lista que
+   se encargue de hacer lo que se le requiera dentro de cada centro y un método de árbol para que globalmente el usuario pueda acceder a datos de la ventas, de tal forma que arbol y lista están relacionados.
 ---------------------------------------------------------------------------------------------------------------------------------
 EXPLICACIÓN TAD LISTA:
 -hemos optado por una lista simplemente enlazada que representa las ventas que ese centro posee, cada centro tiene su propia lista de 
@@ -35,11 +41,6 @@ FUNCIONES DESTACABLES LISTA:
   Elimina a través del puntero nodoLista aux, todos los nodos que se encuentran (hasta que aux=NULL)
 -bool listaVacia():
   Devuelve true si la cabeza == NULL y false en el otro caso.
--void esCabeza();
--void esFinal();
--void esSiguiente();
--bool esActual();
--venta valorActual();
 -void mostrarVentas():
   Si la lista es vacia, muestra por la salida que no hay ventas registradas.
   Si no es vacia, recorre toda la lista, nodo por nodo y va mostrando los datos de cada venta (valor de nodoLista)
@@ -86,6 +87,7 @@ Explicación Opciones:
 4-Buscar una venta:
   Se introduce un id de venta, y se llama a buscarVentaGlobal() de arbol, que recorre todos los nodos, en cada iteración se llama a buscarVenta() dentro de la lista de cada nodo, si en esa lista se encuentra la venta con
   ese id único, devuelve la venta. 
+
 5-Extraer una venta:
   Se escribe por pantalla un id de venta, llamamos a la función de ABB buscarVentaGlobal() para comprobar si la venta se encuentra en algun nodo, si se encuentra, llamamos a eliminarVentaEnCentro(),
   que se encarga de localizar el centro al que pertenece y borrar de su lista de ventas dicha venta. Si se introduce un id inexistente no hace nada.
