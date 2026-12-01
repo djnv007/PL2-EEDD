@@ -166,19 +166,30 @@ bool ABB::borrarCentroRec(NodoABB* &nodo, int id)
     }
 
     // Caso dos hijos
+    NodoABB* padreSucesor = nodo;
     NodoABB* sucesor = nodo->derecha;
 
     while (sucesor->izquierda != NULL)
     {
+        padreSucesor = sucesor;
         sucesor = sucesor->izquierda;
     }
 
-    nodo->datos = sucesor->datos;
+    // Vaciamos las ventas del nodo que vamos a eliminar
+    nodo->datos.ventas.vaciar();
 
-    return borrarCentroRec(
-        nodo->derecha,
-        sucesor->datos.id_centro
-    );
+    // Transferimos datos y punteros de la lista del sucesor sin duplicarlos
+    nodo->datos.id_centro = sucesor->datos.id_centro;
+    nodo->datos.localidad = sucesor->datos.localidad;
+    nodo->datos.ventas.transferirDesde(sucesor->datos.ventas);
+    // Desenganchamos el nodo sucesor del arbol sin vaciar su lista (ya transferida)
+    if (padreSucesor == nodo)
+        padreSucesor->derecha = sucesor->derecha;
+    else
+        padreSucesor->izquierda = sucesor->derecha;
+
+    delete sucesor;
+    return true;
 }
 
 void ABB::mostrarInorden() {
@@ -408,6 +419,16 @@ void lista::vaciar() {
     }
     final = NULL;
     actual = NULL;
+}
+void lista::transferirDesde(lista& otra)
+{
+    cabeza = otra.cabeza;
+    final = otra.final;
+    actual = otra.actual;
+
+    otra.cabeza = NULL;
+    otra.final = NULL;
+    otra.actual = NULL;
 }
 
 void lista::insertarNodo(venta v) {

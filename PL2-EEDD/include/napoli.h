@@ -58,6 +58,7 @@ public:
     int contarVentas();
     void insertarNodo(venta v);
     void vaciar();
+    void transferirDesde(lista& otra);
     bool listaVacia();
     void esCabeza();
     void esFinal();

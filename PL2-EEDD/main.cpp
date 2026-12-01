@@ -237,33 +237,52 @@ int main()
 
     case 8:
     {
-        int totalCentros=0;
-        int ids [100];
+        int totalCentros = 0;
+        int ids[100];
         int idAleatorio;
-        venta Ventas [N_VENTAS];
+        venta Ventas[N_VENTAS];
 
-        arbol.obtenerIds(ids,totalCentros);
+        arbol.obtenerIds(ids, totalCentros);
 
-        for (int i=0; i<N_VENTAS; ++i){
-            idAleatorio = ids[rand()% totalCentros];
+        if (totalCentros == 0)
+        {
+            cout << "\nError: No hay centros en el arbol para distribuir ventas." << endl;
+            break;
+        }
+
+        cout << "\nVentas nuevas:" << endl;
+        cout << "|" << right << setw(10) << "ID Centro"
+             << "|" << setw(9) << "ID Venta"
+             << "|" << setw(9) << "Pizza"
+             << "|" << setw(13) << "Categoria"
+             << "|" << setw(8) << "Unidades"
+             << "|" << setw(11) << "Fecha" << "|" << endl;
+        cout << "-------------------------------------------------------------------" << endl;
+
+        for (int i = 0; i < N_VENTAS; ++i)
+        {
+            idAleatorio = ids[rand() % totalCentros];
             venta v = crearVenta(idAleatorio);
             Ventas[i] = v;
 
-            cout << Ventas[i].id_venta
-             << " | Centro: " << Ventas[i].id_centro
-             << " | Pizza: " << codigoToString(Ventas[i].cod_pizza)
-             << " (" << categoriaToString(Ventas[i].categoria) << ")"
-             << " | Uds: " << Ventas[i].unidades
-             << " | Fecha: " << Ventas[i].fecha_venta << endl;
+            cout << "|" << right << setw(10) << Ventas[i].id_centro
+                 << "|" << setw(9) << Ventas[i].id_venta
+                 << "|" << setw(9) << codigoToString(Ventas[i].cod_pizza)
+                 << "|" << setw(13) << categoriaToString(Ventas[i].categoria)
+                 << "|" << setw(8) << Ventas[i].unidades
+                 << "|" << setw(11) << Ventas[i].fecha_venta << "|" << endl;
         }
 
-        cout << "Pulsa ENTER para distribuir las ventas en sus centros"<< endl;
+        cout << "\nPulse ENTER para distribuir las ventas en sus centros...";
+        cin.ignore();
         cin.get();
 
-        for (int i=0; i<N_VENTAS; ++i){
-            arbol.insertarVentaEnCentro(Ventas[i].id_centro,Ventas[i]);
+        for (int i = 0; i < N_VENTAS; ++i)
+        {
+            arbol.insertarVentaEnCentro(Ventas[i].id_centro, Ventas[i]);
         }
-        cout << "Ventas distribuidas correctamente"<< endl;
+        cout << "\nVentas distribuidas correctamente." << endl;
+        break;
     }
     default:{
         cout << "\nOpcion no implementada aun o no valida." << endl;
