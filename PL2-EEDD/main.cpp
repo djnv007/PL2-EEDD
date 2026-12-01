@@ -215,6 +215,37 @@ int main()
         cout << "\nLiberando memoria y saliendo del programa..." << endl;
         break;
         }
+
+    case 8:
+    {
+        int totalCentros=0;
+        int ids [100];
+        int idAleatorio;
+        venta Ventas [N_VENTAS];
+
+        arbol.obtenerIds(ids,totalCentros);
+
+        for (int i=0; i<N_VENTAS; ++i){
+            idAleatorio = ids[rand()% totalCentros];
+            venta v = crearVenta(idAleatorio);
+            Ventas[i] = v;
+
+            cout << Ventas[i].id_venta
+             << " | Centro: " << Ventas[i].id_centro
+             << " | Pizza: " << codigoToString(Ventas[i].cod_pizza)
+             << " (" << categoriaToString(Ventas[i].categoria) << ")"
+             << " | Uds: " << Ventas[i].unidades
+             << " | Fecha: " << Ventas[i].fecha_venta << endl;
+        }
+
+        cout << "Pulsa ENTER para distribuir las ventas en sus centros"<< endl;
+        cin.get();
+
+        for (int i=0; i<N_VENTAS; ++i){
+            arbol.insertarVentaEnCentro(Ventas[i].id_centro,Ventas[i]);
+        }
+        cout << "Ventas distribuidas correctamente"<< endl;
+    }
     default:{
         cout << "\nOpcion no implementada aun o no valida." << endl;
         break;
