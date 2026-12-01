@@ -37,18 +37,28 @@ int main()
 
     venta loteVentas[N_VENTAS];
     cout << "\nNUEVAS VENTAS GENERADAS (" << N_VENTAS << "):\n";
+    cout << "\nVentas nuevas:" << endl;
+    cout << "|" << right << setw(10) << "ID Centro"
+         << "|" << setw(9) << "ID Venta"
+         << "|" << setw(9) << "Pizza"
+         << "|" << setw(13) << "Categoria"
+         << "|" << setw(8) << "Unidades"
+         << "|" << setw(11) << "Fecha" << "|" << endl;
+    cout << "-------------------------------------------------------------------" << endl;
+
     for (int i = 0; i < N_VENTAS; ++i)
     {
         int idAleatorio = idsDisponibles[rand() % totalCentros];
         loteVentas[i] = crearVenta(idAleatorio);
 
-        cout << loteVentas[i].id_venta
-             << " | Centro: " << loteVentas[i].id_centro
-             << " | Pizza: " << codigoToString(loteVentas[i].cod_pizza)
-             << " (" << categoriaToString(loteVentas[i].categoria) << ")"
-             << " | Uds: " << loteVentas[i].unidades
-             << " | Fecha: " << loteVentas[i].fecha_venta << endl;
+        cout << "|" << right << setw(10) << loteVentas[i].id_centro
+             << "|" << setw(9) << loteVentas[i].id_venta
+             << "|" << setw(9) << codigoToString(loteVentas[i].cod_pizza)
+             << "|" << setw(13) << categoriaToString(loteVentas[i].categoria)
+             << "|" << setw(8) << loteVentas[i].unidades
+             << "|" << setw(11) << loteVentas[i].fecha_venta << "|" << endl;
     }
+
     cout << "\nPulse ENTER para distribuir las ventas en los centros...";
     cin.get();
 
@@ -199,7 +209,7 @@ int main()
             }
             break;
         }
-    case 6:
+        case 6:
         {
             char id_venta[10];
             int id_centro;
@@ -208,7 +218,16 @@ int main()
             cout<< "Introduce el id del centro destino: ";
             cin>>id_centro;
             arbol.trasladarVentaCentro(id_venta, id_centro);
+            break;
         }
+    case 7:
+        {
+            arbol.mostrarEstadisticas();
+            break;
+        }
+
+
+
 
     case 0:
         {

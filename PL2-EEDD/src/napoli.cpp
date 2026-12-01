@@ -190,9 +190,9 @@ void ABB::mostrarInordenRec(NodoABB* nodo)
     if (nodo != NULL)
     {
         mostrarInordenRec(nodo->izquierda);
-        cout << "Centro " << nodo->datos.id_centro
-             << " (" << localidadToString(nodo->datos.localidad) << ")"
-             << " -> Ventas: " << nodo->datos.ventas.contarVentas() << endl;
+        cout << "ID: " << right << setw(3) << nodo->datos.id_centro
+             << " Localidad: " << left << setw(13) << localidadToString(nodo->datos.localidad)
+             << " Num ventas: " << nodo->datos.ventas.contarVentas() << endl;
         mostrarInordenRec(nodo->derecha);
     }
 }
@@ -301,10 +301,98 @@ bool ABB::trasladarVentaCentro(char id_venta[], int id_centro){
     aux->datos.ventas.insertarNodo(encontrada);
     eliminarVentaEnCentro(id_centroOrigen, id_venta);
     cout << "Venta " << id_venta <<" Trasladada del centro "<< id_centroOrigen;
-    cout << " al centro " << id_centro;
+    cout << " al centro " << id_centro << endl;
 
     return true;
 }
+void ABB::mostrarEstadisticasRec(NodoABB* nodo, int unidadesPorPizza[],
+                                 int& maxUnidadesCentro, int& idMejorCentro,
+                                 Localidad& locMejorCentro, int& totalVentasGlobal)
+{
+    if (nodo != NULL)
+    {
+        mostrarEstadisticasRec(nodo->izquierda, unidadesPorPizza,
+                               maxUnidadesCentro, idMejorCentro,
+                               locMejorCentro, totalVentasGlobal);
+
+        int numVentas = 0;
+        int totalUnidades = 0;
+        nodo->datos.ventas.acumularEstadisticas(numVentas, totalUnidades, unidadesPorPizza);
+
+        cout << left << setw(12) << nodo->datos.id_centro
+             << setw(16) << localidadToString(nodo->datos.localidad)
+             << setw(12) << numVentas
+             << totalUnidades << endl;
+
+        totalVentasGlobal += numVentas;
+
+        if (totalUnidades > maxUnidadesCentro)
+        {
+            maxUnidadesCentro = totalUnidades;
+            idMejorCentro = nodo->datos.id_centro;
+            locMejorCentro = nodo->datos.localidad;
+        }
+
+        mostrarEstadisticasRec(nodo->derecha, unidadesPorPizza,
+                               maxUnidadesCentro, idMejorCentro,
+                               locMejorCentro, totalVentasGlobal);
+    }
+}
+
+void ABB::mostrarEstadisticas()
+{
+    if (arbolVacio())
+    {
+        cout << "\nEl arbol esta vacio. No hay centros ni ventas registradas." << endl;
+        return;
+    }
+
+    int unidadesPorPizza[8] = {0};
+    int maxUnidadesCentro = -1;
+    int idMejorCentro = -1;
+    Localidad locMejorCentro = Mostoles;
+    int totalVentasGlobal = 0;
+
+    cout << "\n--- ESTADISTICAS POR CENTRO ---" << endl;
+    cout << left << setw(12) << "Centro"
+         << setw(16) << "Localidad"
+         << setw(12) << "Ventas"
+         << "Pizzas vendidas" << endl;
+    cout << "-------------------------------------------------------" << endl;
+
+    mostrarEstadisticasRec(raiz, unidadesPorPizza,
+                           maxUnidadesCentro, idMejorCentro,
+                           locMejorCentro, totalVentasGlobal);
+
+    cout << "-------------------------------------------------------" << endl;
+
+    if (totalVentasGlobal == 0)
+    {
+        cout << "Total de ventas: 0 | Total de pizzas vendidas: 0" << endl;
+        cout << "No hay ventas registradas para determinar la pizza ni el centro con mas ventas." << endl;
+        return;
+    }
+
+    int idxMejorPizza = 0;
+    for (int i = 1; i < 8; ++i)
+    {
+        if (unidadesPorPizza[i] > unidadesPorPizza[idxMejorPizza])
+        {
+            idxMejorPizza = i;
+        }
+    }
+
+    cout << "Pizza mas vendida  : " << codigoToString(static_cast<Codigo>(idxMejorPizza))
+         << " (" << categoriaToString(asignarCategoria(static_cast<Codigo>(idxMejorPizza))) << ")"
+         << " con " << unidadesPorPizza[idxMejorPizza] << " unidades." << endl;
+
+    cout << "Centro lider       : Centro " << idMejorCentro
+         << " (" << localidadToString(locMejorCentro) << ")"
+         << " con " << maxUnidadesCentro << " pizzas vendidas." << endl;
+}
+
+
+
 
 /*-------------------Listas----------------------------------*/
 lista::~lista() {
@@ -439,5 +527,19 @@ bool lista::eliminarVenta(char id_venta[]){
     }
 
     return false;
+}
+void lista::acumularEstadisticas(int& numVentas, int& totalUnidades, int unidadesPorPizza[])
+{
+    numVentas = 0;
+    totalUnidades = 0;
+    NodoLista* aux = cabeza;
+
+    while (aux != NULL)
+    {
+        numVentas++;
+        totalUnidades += aux->valor.unidades;
+        unidadesPorPizza[aux->valor.cod_pizza] += aux->valor.unidades;
+        aux = aux->siguiente;
+    }
 }
 

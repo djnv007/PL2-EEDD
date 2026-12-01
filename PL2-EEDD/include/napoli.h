@@ -67,6 +67,7 @@ public:
     void mostrarVentas();
     bool buscarVenta(const char id_venta[], venta& encontrada);
     bool eliminarVenta(char id_venta[]);
+    void acumularEstadisticas(int& numVentas, int& totalUnidades, int unidadesPorPizza[]);
 };
 
 /*---------------------Centros-------------------------------*/
@@ -108,6 +109,9 @@ private:
     void destruirArbolRec(NodoABB* &nodo);
     bool buscarVentaRec(NodoABB* nodo, const char id_venta[], venta& encontrada, Localidad& locCentro);
     bool borrarCentroRec(NodoABB* &nodo, int id);
+    void mostrarEstadisticasRec(NodoABB* nodo, int unidadesPorPizza[],
+                                int& maxUnidadesCentro, int& idMejorCentro,
+                                Localidad& locMejorCentro, int& totalVentasGlobal);
 
 
 public:
@@ -126,6 +130,7 @@ public:
     bool borrarCentro(int id);
     bool eliminarVentaEnCentro(int id_centro,char id_venta[]);
     bool trasladarVentaCentro (char id_venta[], int id_centro);
+    void mostrarEstadisticas();
 
 
 };
